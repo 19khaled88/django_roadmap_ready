@@ -1,0 +1,34 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+  <main class="rb-main">
+    <h1 class="rb-h1">Vote for the next video</h1>
+    <p class="rb-lead">Share an idea, back the ones you want. The most-voted ideas get built first.</p>
+
+    <nav class="rb-filters" aria-label="Filter by status">
+      <a class="rb-chip" href="?" data-filter="">All</a>
+      <a class="rb-chip" href="?status=open" data-filter="open">Open</a>
+      <a class="rb-chip" href="?status=planned" data-filter="planned">Planned</a>
+      <a class="rb-chip" href="?status=in_progress" data-filter="in_progress">In progress</a>
+      <a class="rb-chip" href="?status=done" data-filter="done">Done</a>
+    </nav>
+
+    <ul class="rb-list">
+      {% for idea in ideas %}
+        <li class="rb-row">
+          <div class="rb-vote" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+            <span class="rb-count">0</span>
+          </div>
+          <div>
+            <a class="rb-row-title" href="detail.html">{{ idea.title }}</a>
+            {% if idea.description %}<p class="rb-row-desc">{{ idea.description }}</p>{% endif %}
+          </div>
+          <span class="rb-status rb-status--{{ idea.status }}">{{ idea.status | capfirst }}</span>
+        </li>
+      {% empty %}
+        <li class="rb-empty">No ideas yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+{% endblock %}

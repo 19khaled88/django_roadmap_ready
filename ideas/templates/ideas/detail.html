@@ -1,0 +1,35 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}{{ idea.title }} · Roadmap Board{% endblock %}
+
+{% block content %}
+  <main class="rb-main">
+    <a class="rb-back" href="{% url 'idea_list' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      All ideas
+    </a>
+
+    <div class="rb-detail">
+      <article class="rb-detail-main">
+        <span class="rb-status rb-status--{{ idea.status }}">{{ idea.get_status_display }}</span>
+        <h1 class="rb-h1" style="margin-top: 12px">{{ idea.title }}</h1>
+        {% if idea.description %}<p class="rb-prose">{{ idea.description|linebreaksbr }}</p>{% endif %}
+
+        <ol class="rb-steps" aria-label="Progress">
+          {% for step in steps %}
+            <li class="rb-step{% if step.reached %} is-reached{% endif %}{% if step.current %} is-current{% endif %}"><span class="rb-step-label">{{ step.label }}</span></li>
+          {% endfor %}
+        </ol>
+      </article>
+
+      <aside class="rb-detail-side">
+        <div class="rb-votebox">
+          <div>
+            <div class="rb-bignum">0</div>
+            <p class="rb-hint" style="margin-top: 6px">votes</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+{% endblock %}

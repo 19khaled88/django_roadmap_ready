@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Roadmap Ready{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="{% static 'ideas/css/app.css' %}">
+  <script defer src="{% static 'ideas/js/app.js' %}"></script>
+</head>
+<body>
+  <header class="rb-header">
+    <div class="rb-header-inner">
+      <a class="rb-brand" href="{% url 'idea_list' %}" aria-label="Roadmap Board home">
+        <span class="rb-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+        </span>
+        <span class="rb-brand-name">Roadmap Ready</span>
+        
+      </a>
+      <nav class="rb-nav" aria-label="Main">
+        {% comment %} <a class="rb-btn rb-btn--primary" href="{% url 'idea_create' %}">Submit idea</a> {% endcomment %}
+      </nav>
+    </div>
+  </header>
+
+  {% for message in messages %}
+    <div class="rb-flash" role="status">{{ message }}</div>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
