@@ -1,0 +1,37 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}Submit an idea · Roadmap Ready{% endblock %}
+
+{% block content %}
+  <main class="rb-main rb-main--narrow">
+    <h1 class="rb-h1" style="margin-top: 12px">Submit an idea</h1>
+    <p class="rb-lead">Keep it to one idea, with a title people can understand at a glance.</p>
+
+    <form class="rb-card rb-stack" style="margin-top: 28px" method="post">
+      {% csrf_token %}
+      <div class="rb-field">
+        <div class="rb-label-row">
+          <label class="rb-label" for="idea-title">Title</label>
+          <span class="rb-hint" data-counter="idea-title">120 left</span>
+        </div>
+        <input class="rb-input{% if form.title.errors %} has-error{% endif %}" 
+        id="idea-title" name="title" type="text" maxlength="120" required 
+        placeholder="Rust for Python developers" value="{{ form.title.value|default:'' }}">
+        {% for error in form.title.errors %}<p class="rb-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <div class="rb-field">
+        <label class="rb-label" for="idea-description">Description <span class="rb-hint">(optional)</span></label>
+        <textarea class="rb-input" id="idea-description" name="description" rows="5" 
+            placeholder="What would you want the video to cover?">
+            {{ form.description.value|default:'' }}
+        </textarea>
+      </div>
+
+      <div class="rb-actions">
+        <button class="rb-btn rb-btn--primary rb-btn--lg" type="submit">Submit idea</button>
+        <a class="rb-btn rb-btn--lg" href="{% url 'idea_list' %}">Cancel</a>
+      </div>
+    </form>
+  </main>
+{% endblock %}
