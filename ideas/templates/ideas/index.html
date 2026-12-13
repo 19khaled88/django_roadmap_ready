@@ -17,15 +17,13 @@
       {% for idea in ideas %}
         <li class="rb-row">
 
-          <form class="rb-vote-form" method="post" action="#">
-            <button class="rb-vote" type="submit" aria-pressed="false" aria-label="Vote for {{idea.title}}">
+          <div class="rb-vote" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
               stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" 
               aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
             
               <span class="rb-count">0</span>
-            </button>
-          </form>
+          </div>
           
           <div>
             <a class="rb-row-title" href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a>
