@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 import os
 from pathlib import Path
+import dj_database_url
 
 from dotenv import load_dotenv
 
@@ -28,8 +29,16 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY','dev-only-not-secret')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
 
-ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS','').split(',') if o]
+ALLOWED_HOSTS = [
+    h.strip() 
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS","localhost,127.0.0.1,.vercel.app", "").split(",") 
+    if h.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() 
+    for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS','').split(',') 
+    if o.strip()
+]
 
 
 # Application definition
@@ -80,14 +89,19 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 if os.environ.get('DJANGO_DB_NAME'):
     DATABASES = {
-        'default':{
-            'ENGINE':'django.db.backends.postgresql',
-            'NAME':os.environ['DJANGO_DB_NAME'],
-            'USER': os.environ['DJANGO_DB_USER'],
-            'PASSWORD':os.environ['DJANGO_DB_PASSWORD'],
-            "HOST":os.environ['DJANGO_DB_HOST'],
-            'PORT':os.environ.get('DJANGO_DB_PORT', '5432')
-        }
+        "default":dj_database_url.config(
+            default=os.environ["DATABASE_URL"],
+            conn_max_age=600,
+            ssl_require=True,
+        )
+        # 'default':{
+        #     'ENGINE':'django.db.backends.postgresql',
+        #     'NAME':os.environ['DJANGO_DB_NAME'],
+        #     'USER': os.environ['DJANGO_DB_USER'],
+        #     'PASSWORD':os.environ['DJANGO_DB_PASSWORD'],
+        #     "HOST":os.environ['DJANGO_DB_HOST'],
+        #     'PORT':os.environ.get('DJANGO_DB_PORT', '5432')
+        # }
     }
 
 else:
