@@ -29,8 +29,11 @@
       </div>
 
       <div class="rb-actions">
-        <button class="rb-btn rb-btn--primary rb-btn--lg" type="submit">Submit idea</button>
-        <a class="rb-btn rb-btn--lg" href="{% url 'idea_list' %}">Cancel</a>
+        <button class="rb-btn rb-btn--primary rb-btn--lg" type="submit" data-loading-text="Submitting...">
+          <span class="rb-spinner" aria-hidden="true"></span>
+          <span class="rb-btn-text">Submit idea</span>
+        </button>
+        <a id="cancel-idea-btn" class="rb-btn rb-btn--lg" href="{% url 'idea_list' %}">Cancel</a>
       </div>
     </form>
   </main>

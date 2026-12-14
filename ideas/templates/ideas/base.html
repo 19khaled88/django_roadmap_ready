@@ -10,6 +10,34 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
   <link rel="stylesheet" href="{% static 'ideas/css/app.css' %}">
   <script defer src="{% static 'ideas/js/app.js' %}"></script>
+
+
+  <style>
+    .rb-spinner {
+      display: none;
+      width: 1em;
+      height: 1em;
+      margin-right: 8px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      vertical-align: -0.15em;
+      animation: rb-spin 0.7s linear infinite;
+    }
+
+    .rb-btn.is-loading .rb-spinner {
+      display: inline-block;
+    }
+
+    .rb-btn.is-loading {
+      opacity: 0.75;
+      cursor: wait;
+    }
+
+    @keyframes rb-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
   <header class="rb-header">
@@ -34,5 +62,61 @@
   {% endfor %}
 
   {% block content %}{% endblock %}
+
+  <script>
+    /**
+    * Reusable helper to attach loading state handling to any form.
+    * Usage:
+    *   attachFormLoading("#idea-form", { loadingText: "Submitting..." });
+    * Or automatically via data-loading-form on <form> and data-loading-text on <button>.
+    */
+    function attachFormLoading(formSelector, options = {}) {
+      const form = typeof formSelector === "string"
+        ? document.querySelector(formSelector)
+        : formSelector;
+      if (!form) return;
+
+      const btn = form.querySelector(options.buttonSelector || 'button[type="submit"]');
+      if (!btn) return;
+
+      const labelEl = btn.querySelector(options.labelSelector || ".rb-btn-text") || btn;
+      const defaultText = labelEl.textContent;
+      const loadingText =
+        options.loadingText ||
+        btn.dataset.loadingText ||
+        form.dataset.loadingText ||
+        "Submitting...";
+
+      const lockSelector = options.lockSelector || form.dataset.lockSelector || "";
+      const lockedEls = lockSelector ? [...document.querySelectorAll(lockSelector)] : [];
+
+      function setLoading(active) {
+        btn.disabled = active;
+        btn.classList.toggle("is-loading", active);
+        labelEl.textContent = active ? loadingText : defaultText;
+
+        lockedEls.forEach((el) => {
+          el.style.pointerEvents = active ? "none" : "";
+          el.style.opacity = active ? "0.5" : "";
+        });
+      }
+
+      form.addEventListener("submit", function () {
+        if (!form.checkValidity()) return;
+        setLoading(true);
+      });
+
+      window.addEventListener("pageshow", function () {
+        setLoading(false);
+      });
+    }
+
+    // Auto-initialize any form marked with data-loading-form
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('form[data-loading-form]').forEach((form) => {
+        attachFormLoading(form);
+      });
+    });
+  </script>
 </body>
 </html>
