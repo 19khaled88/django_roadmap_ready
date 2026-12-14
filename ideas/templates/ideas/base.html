@@ -102,6 +102,7 @@
       }
 
       form.addEventListener("submit", function () {
+        console.log('clicked')
         if (!form.checkValidity()) return;
         setLoading(true);
       });
