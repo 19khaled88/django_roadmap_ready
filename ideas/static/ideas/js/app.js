@@ -246,6 +246,47 @@ function initFormLoading() {
   });
 }
 
+/* Filter link loading state ----------------------------------------------- */
+
+function initFilterLoading() {
+  const chips = document.querySelectorAll(".rb-filters .rb-chip");
+  if (!chips.length) return;
+
+  chips.forEach((chip) => {
+    let spinner = chip.querySelector(".rb-spinner");
+    if (!spinner) {
+      spinner = document.createElement("span");
+      spinner.className = "rb-spinner";
+      spinner.setAttribute("aria-hidden", "true");
+      chip.prepend(spinner);
+    }
+
+    chip.addEventListener("click", () => {
+      // Ignore modified clicks (new tab / middle click)
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      chips.forEach((other) => {
+        other.classList.remove("is-loading");
+        other.style.pointerEvents = "";
+      });
+
+      chip.classList.add("is-loading");
+      chips.forEach((other) => {
+        other.style.pointerEvents = "none";
+      });
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    chips.forEach((chip) => {
+      chip.classList.remove("is-loading");
+      chip.style.pointerEvents = "";
+    });
+  });
+}
+
 /* Helpers ------------------------------------------------------------------ */
 
 // Adds a class for the length of an animation, and restarts it if it is running.
@@ -271,3 +312,4 @@ markActiveFilter();
 initCharCounters();
 initPasswordRules();
 initFormLoading();
+initFilterLoading();
