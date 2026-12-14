@@ -31,7 +31,7 @@ DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
 
 ALLOWED_HOSTS = [
     h.strip() 
-    for h in os.environ.get("DJANGO_ALLOWED_HOSTS","localhost,127.0.0.1,.vercel.app", "").split(",") 
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS","localhost,127.0.0.1,.vercel.app").split(",") 
     if h.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
