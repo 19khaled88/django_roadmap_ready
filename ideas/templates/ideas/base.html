@@ -63,61 +63,6 @@
 
   {% block content %}{% endblock %}
 
-  <script>
-    /**
-    * Reusable helper to attach loading state handling to any form.
-    * Usage:
-    *   attachFormLoading("#idea-form", { loadingText: "Submitting..." });
-    * Or automatically via data-loading-form on <form> and data-loading-text on <button>.
-    */
-    function attachFormLoading(formSelector, options = {}) {
-      const form = typeof formSelector === "string"
-        ? document.querySelector(formSelector)
-        : formSelector;
-      if (!form) return;
 
-      const btn = form.querySelector(options.buttonSelector || 'button[type="submit"]');
-      if (!btn) return;
-
-      const labelEl = btn.querySelector(options.labelSelector || ".rb-btn-text") || btn;
-      const defaultText = labelEl.textContent;
-      const loadingText =
-        options.loadingText ||
-        btn.dataset.loadingText ||
-        form.dataset.loadingText ||
-        "Submitting...";
-
-      const lockSelector = options.lockSelector || form.dataset.lockSelector || "";
-      const lockedEls = lockSelector ? [...document.querySelectorAll(lockSelector)] : [];
-
-      function setLoading(active) {
-        btn.disabled = active;
-        btn.classList.toggle("is-loading", active);
-        labelEl.textContent = active ? loadingText : defaultText;
-
-        lockedEls.forEach((el) => {
-          el.style.pointerEvents = active ? "none" : "";
-          el.style.opacity = active ? "0.5" : "";
-        });
-      }
-
-      form.addEventListener("submit", function () {
-        console.log('clicked')
-        if (!form.checkValidity()) return;
-        setLoading(true);
-      });
-
-      window.addEventListener("pageshow", function () {
-        setLoading(false);
-      });
-    }
-
-    // Auto-initialize any form marked with data-loading-form
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll('form[data-loading-form]').forEach((form) => {
-        attachFormLoading(form);
-      });
-    });
-  </script>
 </body>
 </html>

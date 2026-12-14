@@ -7,7 +7,8 @@
     <h1 class="rb-h1" style="margin-top: 12px">Submit an idea</h1>
     <p class="rb-lead">Keep it to one idea, with a title people can understand at a glance.</p>
 
-    <form class="rb-card rb-stack" style="margin-top: 28px" method="post">
+    <form class="rb-card rb-stack" style="margin-top: 28px" method="post"
+    data-loading-form data-lock-selector="#cancel-idea-btn">
       {% csrf_token %}
       <div class="rb-field">
         <div class="rb-label-row">

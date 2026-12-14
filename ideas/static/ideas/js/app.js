@@ -120,7 +120,7 @@ function slideToNewOrder(list) {
       return;
     }
     row.animate(
-      [{ transform: translateY(${distance}px) }, { transform: "none" }],
+      [{ transform: `translateY(${distance}px)` }, { transform: "none" }],
       { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     );
   });
@@ -152,7 +152,7 @@ function initCharCounters() {
 
     const update = () => {
       const left = input.maxLength - input.value.length;
-      output.textContent = ${left} left;
+      output.textContent = `${left} left`;
       output.classList.toggle("is-over", left < 0);
     };
 
@@ -188,6 +188,64 @@ function initPasswordRules() {
   update();
 }
 
+/* Form loading state ------------------------------------------------------ */
+
+function attachFormLoading(formSelector, options = {}) {
+  const form = typeof formSelector === "string"
+    ? document.querySelector(formSelector)
+    : formSelector;
+  if (!form) return;
+
+  const btn = form.querySelector(options.buttonSelector || 'button[type="submit"]');
+  if (!btn) return;
+
+  const spinnerEl = btn.querySelector(".rb-spinner");
+  const labelEl = btn.querySelector(options.labelSelector || ".rb-btn-text");
+  const textTarget = labelEl || btn;
+  const defaultText = textTarget.textContent.trim();
+
+  const loadingText =
+    options.loadingText ||
+    btn.dataset.loadingText ||
+    form.dataset.loadingText ||
+    "Submitting...";
+
+  const lockSelector = options.lockSelector || form.dataset.lockSelector || "";
+  const lockedEls = lockSelector ? [...document.querySelectorAll(lockSelector)] : [];
+
+  function setLoading(active) {
+    btn.disabled = active;
+    btn.classList.toggle("is-loading", active);
+
+    if (labelEl) {
+      labelEl.textContent = active ? loadingText : defaultText;
+    } else {
+      btn.textContent = active ? loadingText : defaultText;
+      if (spinnerEl) btn.prepend(spinnerEl);
+    }
+
+    lockedEls.forEach((el) => {
+      el.style.pointerEvents = active ? "none" : "";
+      el.style.opacity = active ? "0.5" : "";
+    });
+  }
+
+  form.addEventListener("submit", () => {
+    if (!form.checkValidity()) return;
+    setLoading(true);
+  });
+
+  window.addEventListener("pageshow", () => {
+    setLoading(false);
+  });
+}
+
+function initFormLoading() {
+  document.querySelectorAll("form[data-loading-form]").forEach((form) => {
+    attachFormLoading(form);
+  });
+}
+
 /* Helpers ------------------------------------------------------------------ */
 
 // Adds a class for the length of an animation, and restarts it if it is running.
@@ -212,3 +270,4 @@ initVoteForms();
 markActiveFilter();
 initCharCounters();
 initPasswordRules();
+initFormLoading();
