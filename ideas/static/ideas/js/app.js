@@ -248,11 +248,29 @@ function initFormLoading() {
 
 /* Filter link loading state ----------------------------------------------- */
 
+/* Filter link loading state ----------------------------------------------- */
+
 function initFilterLoading() {
-  const chips = document.querySelectorAll(".rb-filters .rb-chip");
+  const chips = [...document.querySelectorAll(".rb-filters .rb-chip")];
   if (!chips.length) return;
 
   chips.forEach((chip) => {
+    const rawCount = chip.dataset.count;
+    const count = rawCount !== undefined && rawCount !== "" ? Number(rawCount) : null;
+    const isEmpty = count !== null && !Number.isNaN(count) && count <= 0;
+
+    if (isEmpty) {
+      chip.classList.add("is-disabled");
+      chip.classList.remove("is-loading");
+      chip.setAttribute("aria-disabled", "true");
+      chip.setAttribute("tabindex", "-1");
+      if (!chip.dataset.originalHref && chip.hasAttribute("href")) {
+        chip.dataset.originalHref = chip.getAttribute("href");
+      }
+      chip.removeAttribute("href");
+      return;
+    }
+
     let spinner = chip.querySelector(".rb-spinner");
     if (!spinner) {
       spinner = document.createElement("span");
@@ -261,7 +279,12 @@ function initFilterLoading() {
       chip.prepend(spinner);
     }
 
-    chip.addEventListener("click", () => {
+    chip.addEventListener("click", (event) => {
+      if (chip.classList.contains("is-disabled") || chip.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        return;
+      }
+
       // Ignore modified clicks (new tab / middle click)
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
         return;
@@ -269,7 +292,9 @@ function initFilterLoading() {
 
       chips.forEach((other) => {
         other.classList.remove("is-loading");
-        other.style.pointerEvents = "";
+        if (other.getAttribute("aria-disabled") !== "true") {
+          other.style.pointerEvents = "";
+        }
       });
 
       chip.classList.add("is-loading");
@@ -282,7 +307,9 @@ function initFilterLoading() {
   window.addEventListener("pageshow", () => {
     chips.forEach((chip) => {
       chip.classList.remove("is-loading");
-      chip.style.pointerEvents = "";
+      if (chip.getAttribute("aria-disabled") !== "true") {
+        chip.style.pointerEvents = "";
+      }
     });
   });
 }

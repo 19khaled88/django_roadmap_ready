@@ -6,11 +6,11 @@
     <p class="rb-lead">Share an idea, back the ones you want. The most-voted ideas get built first.</p>
 
     <nav class="rb-filters" aria-label="Filter by status">
-      <a class="rb-chip" href="?" data-filter="">All</a>
-      <a class="rb-chip" href="?status=open" data-filter="open">Open</a>
-      <a class="rb-chip" href="?status=planned" data-filter="planned">Planned</a>
-      <a class="rb-chip" href="?status=in_progress" data-filter="in_progress">In progress</a>
-      <a class="rb-chip" href="?status=done" data-filter="done">Done</a>
+      <a class="rb-chip" href="?" data-filter="" data-count="{{status_counts.all}}">All</a>
+      <a class="rb-chip" href="?status=open" data-filter="open" data-count="{{status_counts.open}}">Open</a>
+      <a class="rb-chip" href="?status=planned" data-filter="planned" data-count="{{status_counts.planned}}">Planned</a>
+      <a class="rb-chip" href="?status=in_progress" data-filter="in_progress" data-count="{{status_counts.in_progress}}">In progress</a>
+      <a class="rb-chip" href="?status=done" data-filter="done" data-count="{{status_counts.done}}">Done</a>
     </nav>
 
     <ul class="rb-list">

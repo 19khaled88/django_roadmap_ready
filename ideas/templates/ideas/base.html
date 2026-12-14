@@ -55,6 +55,18 @@
       cursor: wait;
     }
 
+    .rb-chip.is-disabled,
+    .rb-chip[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      text-decoration: none;
+    }
+
+    .rb-chip.is-disabled .rb-spinner {
+      display: none !important;
+    }
+
     @keyframes rb-spin {
       to { transform: rotate(360deg); }
     }
